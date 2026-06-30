@@ -2,6 +2,7 @@ package com.codingshuttle.springboot0To100.hospitalManagementSystem.repository;
 
 import com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.BloodGroupStats;
 import com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.CPatientInfo;
+import com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.GenderBGStats;
 import com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.IPatientInfo;
 import com.codingshuttle.springboot0To100.hospitalManagementSystem.entity.Patient;
 import jakarta.transaction.Transactional;
@@ -10,12 +11,17 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface PatientRepository extends JpaRepository<Patient, Long> {
 
     @Query("select p.id as id, p.name as name, p.email as email from Patient p")
     List<IPatientInfo> getAllPatientsInfo();
+
+    @Query("select new com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.GenderBGStats(p.gender, p.bloodGroup, p.birthDate)"+
+    "from Patient p where p.birthDate <= :date")
+    List<GenderBGStats> getGendersByBirthDate(LocalDate date);
 
     @Query("select new com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.CPatientInfo(p.id, p.name) " +
             "from Patient p")

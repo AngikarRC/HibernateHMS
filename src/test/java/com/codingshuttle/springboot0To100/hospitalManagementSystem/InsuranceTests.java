@@ -47,7 +47,7 @@ public class InsuranceTests {
     public void testCreateAppointment() {
         Appointment appointment = Appointment.builder()
                 .appointmentTime(LocalDateTime.of(2025, 11, 1, 14, 0, 0))
-                .reason("Cancer")
+                .reason("Thyroid")
                 .build();
 
         var updatedAppointment = appointmentService.createANewAppointment(appointment, 1L, 2L);

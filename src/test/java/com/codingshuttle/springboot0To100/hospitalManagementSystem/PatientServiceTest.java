@@ -2,6 +2,7 @@ package com.codingshuttle.springboot0To100.hospitalManagementSystem;
 
 import com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.BloodGroupStats;
 import com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.CPatientInfo;
+import com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.GenderBGStats;
 import com.codingshuttle.springboot0To100.hospitalManagementSystem.dto.IPatientInfo;
 import com.codingshuttle.springboot0To100.hospitalManagementSystem.entity.Patient;
 import com.codingshuttle.springboot0To100.hospitalManagementSystem.repository.PatientRepository;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @SpringBootTest
@@ -36,6 +38,16 @@ public class PatientServiceTest {
 
         for(var p: patientList) {
             System.out.println(p);
+        }
+    }
+    @Test
+    public void testGenderBGStats(){
+        List<GenderBGStats> genderBGStats = patientRepository.getGendersByBirthDate(LocalDate.of(
+                1995,1,1
+                )
+        );
+        for(GenderBGStats b : genderBGStats){
+            System.out.println(b);
         }
     }
 }
